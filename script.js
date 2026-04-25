@@ -1,10 +1,20 @@
+let filter = "all";
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
 function renderTasks() {
   const list = document.getElementById("taskList");
+  const count = document.getElementById("taskCount");
+
   list.innerHTML = "";
 
+  count.textContent = `${tasks.length} tasks`;
+
   tasks.forEach((task, index) => {
+    if (
+      (filter === "completed" && !task.completed) ||
+      (filter === "pending" && task.completed)
+    ) return;
+
     const li = document.createElement("li");
 
     const span = document.createElement("span");
@@ -12,17 +22,6 @@ function renderTasks() {
     if (task.completed) span.classList.add("completed");
 
     span.onclick = () => toggleTask(index);
-
-    const editBtn = document.createElement("button");
-    editBtn.textContent = "Edit";
-    editBtn.onclick = (e) => {
-      e.stopPropagation();
-      const newText = prompt("Edit task:", task.text);
-      if (newText) {
-        tasks[index].text = newText;
-        renderTasks();
-      }
-    };
 
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
@@ -32,7 +31,6 @@ function renderTasks() {
     };
 
     li.appendChild(span);
-    li.appendChild(editBtn);
     li.appendChild(delBtn);
 
     list.appendChild(li);
@@ -40,7 +38,6 @@ function renderTasks() {
 
   localStorage.setItem("tasks", JSON.stringify(tasks));
 }
-
 function addTask() {
   const input = document.getElementById("taskInput");
 
@@ -69,3 +66,27 @@ document.getElementById("taskInput").addEventListener("keypress", function(e) {
     addTask();
   }
 });
+function filterTasks(type) {
+  filter = type;
+  renderTasks();
+}
+
+function clearAll() {
+  if (confirm("Delete all tasks?")) {
+    tasks = [];
+    renderTasks();
+  }
+}
+const toggleBtn = document.getElementById("themeToggle");
+
+toggleBtn.onclick = () => {
+  document.body.classList.toggle("dark");
+
+  // Save theme
+  localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+};
+
+// Load saved theme
+if (localStorage.getItem("theme") === "dark") {
+  document.body.classList.add("dark");
+}

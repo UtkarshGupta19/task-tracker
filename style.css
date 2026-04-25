@@ -1,14 +1,26 @@
+:root {
+  --bg: #ffffff;
+  --text: #333;
+  --card: #f9f9f9;
+}
+
+.dark {
+  --bg: #1e1e2f;
+  --text: #f1f1f1;
+  --card: #2c2c3e;
+}
 body {
   font-family: 'Segoe UI', sans-serif;
-  background: linear-gradient(135deg, #667eea, #764ba2);
+  background: var(--bg);
+  color: var(--text);
   margin: 0;
-  color: #333;
+  transition: 0.3s;
 }
 
 .container {
   max-width: 400px;
   margin: 80px auto;
-  background: white;
+  background: var(--bg);
   padding: 25px;
   border-radius: 12px;
   box-shadow: 0 10px 25px rgba(0,0,0,0.2);
@@ -47,13 +59,61 @@ li {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #f9f9f9;
+  background: var(--card);
   padding: 10px;
   border-radius: 8px;
   margin-top: 10px;
+  transition: 0.2s;
+}
+
+li:hover {
+  transform: scale(1.02);
 }
 
 .completed {
   text-decoration: line-through;
   opacity: 0.6;
+}
+#taskCount {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: gray;
+}
+
+.filters {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.filters button {
+  flex: 1;
+  margin: 2px;
+  background: #eee;
+  color: #333;
+}
+
+.clear-btn {
+  width: 100%;
+  margin-top: 10px;
+  background: crimson;
+}
+
+.clear-btn:hover {
+  background: darkred;
+}
+#themeToggle {
+  float: right;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  cursor: pointer;
+}
+button {
+  transition: 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
 }
