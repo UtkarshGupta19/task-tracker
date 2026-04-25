@@ -7,10 +7,22 @@ function renderTasks() {
   tasks.forEach((task, index) => {
     const li = document.createElement("li");
 
-    li.textContent = task.text;
-    if (task.completed) li.classList.add("completed");
+    const span = document.createElement("span");
+    span.textContent = task.text;
+    if (task.completed) span.classList.add("completed");
 
-    li.onclick = () => toggleTask(index);
+    span.onclick = () => toggleTask(index);
+
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+    editBtn.onclick = (e) => {
+      e.stopPropagation();
+      const newText = prompt("Edit task:", task.text);
+      if (newText) {
+        tasks[index].text = newText;
+        renderTasks();
+      }
+    };
 
     const delBtn = document.createElement("button");
     delBtn.textContent = "Delete";
@@ -19,7 +31,10 @@ function renderTasks() {
       deleteTask(index);
     };
 
+    li.appendChild(span);
+    li.appendChild(editBtn);
     li.appendChild(delBtn);
+
     list.appendChild(li);
   });
 
@@ -48,3 +63,9 @@ function deleteTask(index) {
 }
 
 renderTasks();
+
+document.getElementById("taskInput").addEventListener("keypress", function(e) {
+  if (e.key === "Enter") {
+    addTask();
+  }
+});
